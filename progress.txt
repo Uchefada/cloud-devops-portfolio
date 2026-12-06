@@ -1,0 +1,3 @@
+Module 1: Linux CLI started by uchefada
+Lab 2: Completed DNS and HTTP checks
+Lab 3: Built and executed Bash healthcheck.sh script
