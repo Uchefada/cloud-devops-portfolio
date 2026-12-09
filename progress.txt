@@ -4,3 +4,4 @@ Lab 3: Built and executed Bash healthcheck.sh script
 Module 2 Complete: Secured AWS with Budgets/IAM and deployed S3 bucket
 Module 3 Complete: Built and deployed custom Nginx Docker container
 Module 4 Complete: Provisioned and destroyed AWS S3 via Terraform
+Module 5 Complete: Built automated GitHub Actions CI/CD pipeline
