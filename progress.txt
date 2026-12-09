@@ -1,3 +1,4 @@
 Module 1: Linux CLI started by uchefada
 Lab 2: Completed DNS and HTTP checks
 Lab 3: Built and executed Bash healthcheck.sh script
+Module 2 Complete: Secured AWS with Budgets/IAM and deployed S3 bucket
