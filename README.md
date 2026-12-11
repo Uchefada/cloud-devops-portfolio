@@ -1,37 +1,41 @@
 # ☁️ Cloud & DevOps Engineering Portfolio
 
-[![DevOps Portfolio CI Pipeline](https://github.com/Uchefada/cloud-devops-portfolio/actions/workflows/devops-ci.yml/badge.svg)](https://github.com/Uchefada/cloud-devops-portfolio/actions)
+[![DevOps Portfolio CI Pipeline](https://github.com)](https://github.com)
 
-End-to-end Cloud & DevOps infrastructure, containerization, automation, and CI/CD repository built and maintained by **Augustine Odom (Uchefada)**.
+End-to-end Cloud & DevOps infrastructure, containerization, Kubernetes orchestration, observability, and CI/CD portfolio built and maintained by **Augustine Odom (Uchefada)**.
 
 ---
 
-## 🏗️ Architecture & Workflow
+## 🏗️ End-to-End Architecture & Workflow
 
 ```text
 [Ubuntu Linux CLI] ──▶ [GitHub Repository] ──▶ [GitHub Actions CI/CD]
                                                        │
                        ┌───────────────────────────────┴───────────────────────────────┐
                        ▼                                                               ▼
-         [Docker Container Build]                                       [Live Endpoint Health Check]
-           (Custom Nginx Web App)                                        (DNS dig + HTTP curl audit)
+        [Docker & Kubernetes Cluster]                                    [Live Endpoint Health Check]
+     (Nginx Containers + 3 Scaled Pods)                                   (DNS dig + HTTP curl audit)
                        │
                        ▼
-           [AWS Cloud Infrastructure]
-        (IAM Least-Privilege + FinOps Budgets + S3 + Terraform IaC)
+           [AWS Cloud Infrastructure]                  [Observability & Event Streaming]
+     (VPC + EC2 + IAM + S3 + FinOps Budgets)             (Prometheus + Grafana + Apache Kafka)
 ```
 
 ---
 
-## 🛠️ Hands-On Projects & Modules
+## 🛠️ Completed Hands-On Projects & Modules
 
-| Module | Focus Area | Artifacts in Repository | Key Skills Demonstrated |
+| Module / Pillar | Focus Area | Artifacts in Repository | Key Skills Demonstrated |
 | :--- | :--- | :--- | :--- |
 | **1. Linux & Bash** | System Administration & Automation | `healthcheck.sh`, `progress.txt` | Ubuntu WSL, file permissions (`chmod`), DNS (`dig`), HTTP diagnostics (`curl`), Git CLI |
-| **2. AWS & FinOps** | Cloud Security, Cost Guardrails & Storage | AWS CLI (`eu-north-1`) | IAM admin isolation, `$0.01` Zero-Spend Budget alerts, S3 bucket provisioning |
+| **2. AWS & FinOps** | Cloud Security, Cost Guardrails & Storage | AWS CLI (`eu-north-1`) | Least-privilege IAM policies, `$0.01` Zero-Spend Budget alerts, S3 bucket provisioning |
 | **3. Docker** | Application Containerization | `docker-web/Dockerfile`, `docker-web/index.html` | Multi-version image builds (`v1`, `v2`), Nginx Alpine containers, port mapping |
-| **4. Terraform** | Infrastructure as Code (IaC) | `terraform-aws/main.tf`, `.gitignore` | Declarative AWS S3 provisioning (`init`, `plan`, `apply`, `destroy`), state management |
+| **4. Terraform IaC** | Infrastructure as Code | `terraform-aws/main.tf`, `.gitignore` | Declarative AWS S3 provisioning (`init`, `plan`, `apply`, `destroy`) |
 | **5. GitHub Actions** | Continuous Integration (CI/CD) | `.github/workflows/devops-ci.yml` | Automated container builds & scheduled cron health monitoring (`✔` passing) |
+| **6. AWS VPC & EC2** | Cloud Networking & Live Compute | `terraform-ec2/main.tf` | Custom VPC, Public Subnet, Internet Gateway, Security Group, automated EC2 Docker host |
+| **7. Kubernetes** | Container Orchestration & Self-Healing | `k8s/deployment.yaml` | Local `kind` cluster, `kubectl` management, 3-replica pod scaling & auto-healing |
+| **8. Observability** | Real-Time Metrics & Dashboards | `monitoring/prometheus.yml` | Prometheus time-series scraping & Grafana live visualization dashboards |
+| **9. State & Streaming** | Team State Locking & Event Messaging | `terraform-remote-state/backend.tf`, `kafka-event-bus/docker-compose.yml` | AWS S3 remote Terraform backend & Apache Kafka KRaft event broker |
 
 ---
 
@@ -44,4 +48,7 @@ chmod +x healthcheck.sh && ./healthcheck.sh
 # 2. Build and launch the containerized web application
 docker build -t uchefada-web:v2 ./docker-web
 docker run -d -p 8080:80 uchefada-web:v2
+
+# 3. Deploy 3 scaled pods to Kubernetes
+kubectl apply -f k8s/deployment.yaml
 ```
