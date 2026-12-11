@@ -1,6 +1,6 @@
 # ☁️ Cloud & DevOps Engineering Portfolio
 
-[![DevOps Portfolio CI Pipeline](https://github.com/Uchefada/cloud-devops-portfolio/actions/workflows/devops-ci.yml/badge.svg)](https://github.com/Uchefada/cloud-devops-portfolio/actions)](https://github.com)
+[![DevOps Portfolio CI Pipeline](https://github.com/Uchefada/cloud-devops-portfolio/actions/workflows/devops-ci.yml/badge.svg)](https://github.com/Uchefada/cloud-devops-portfolio/actions)
 
 End-to-end Cloud & DevOps infrastructure, containerization, Kubernetes orchestration, observability, and CI/CD portfolio built and maintained by **Augustine Odom (Uchefada)**.
 
