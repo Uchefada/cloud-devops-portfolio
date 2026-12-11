@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uchefada-web-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: uchefada-web
+  template:
+    metadata:
+      labels:
+        app: uchefada-web
+    spec:
+      containers:
+      - name: web
+        image: uchefada-web:v2
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
