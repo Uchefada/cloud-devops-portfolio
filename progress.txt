@@ -7,3 +7,4 @@ Module 4 Complete: Provisioned and destroyed AWS S3 via Terraform
 Module 5 Complete: Built automated GitHub Actions CI/CD pipeline
 Pillar 1 Complete: Provisioned live AWS VPC + EC2 Docker server via Terraform
 Pillar 2 Complete: Deployed 3 scaled Kubernetes pods and tested self-healing
+Pillar 3 Complete: Deployed Prometheus and Grafana observability stack
