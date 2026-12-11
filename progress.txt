@@ -8,3 +8,4 @@ Module 5 Complete: Built automated GitHub Actions CI/CD pipeline
 Pillar 1 Complete: Provisioned live AWS VPC + EC2 Docker server via Terraform
 Pillar 2 Complete: Deployed 3 scaled Kubernetes pods and tested self-healing
 Pillar 3 Complete: Deployed Prometheus and Grafana observability stack
+Pillar 4 Complete: Configured Terraform S3 Remote State Backend and Apache Kafka Event Bus
