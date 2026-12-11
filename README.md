@@ -1,0 +1,47 @@
+# ☁️ Cloud & DevOps Engineering Portfolio
+
+[![DevOps Portfolio CI Pipeline](https://github.com)](https://github.com)
+
+End-to-end Cloud & DevOps infrastructure, containerization, automation, and CI/CD repository built and maintained by **Augustine Odom (Uchefada)**.
+
+---
+
+## 🏗️ Architecture & Workflow
+
+```text
+[Ubuntu Linux CLI] ──▶ [GitHub Repository] ──▶ [GitHub Actions CI/CD]
+                                                       │
+                       ┌───────────────────────────────┴───────────────────────────────┐
+                       ▼                                                               ▼
+         [Docker Container Build]                                       [Live Endpoint Health Check]
+           (Custom Nginx Web App)                                        (DNS dig + HTTP curl audit)
+                       │
+                       ▼
+           [AWS Cloud Infrastructure]
+        (IAM Least-Privilege + FinOps Budgets + S3 + Terraform IaC)
+```
+
+---
+
+## 🛠️ Hands-On Projects & Modules
+
+| Module | Focus Area | Artifacts in Repository | Key Skills Demonstrated |
+| :--- | :--- | :--- | :--- |
+| **1. Linux & Bash** | System Administration & Automation | `healthcheck.sh`, `progress.txt` | Ubuntu WSL, file permissions (`chmod`), DNS (`dig`), HTTP diagnostics (`curl`), Git CLI |
+| **2. AWS & FinOps** | Cloud Security, Cost Guardrails & Storage | AWS CLI (`eu-north-1`) | IAM admin isolation, `$0.01` Zero-Spend Budget alerts, S3 bucket provisioning |
+| **3. Docker** | Application Containerization | `docker-web/Dockerfile`, `docker-web/index.html` | Multi-version image builds (`v1`, `v2`), Nginx Alpine containers, port mapping |
+| **4. Terraform** | Infrastructure as Code (IaC) | `terraform-aws/main.tf`, `.gitignore` | Declarative AWS S3 provisioning (`init`, `plan`, `apply`, `destroy`), state management |
+| **5. GitHub Actions** | Continuous Integration (CI/CD) | `.github/workflows/devops-ci.yml` | Automated container builds & scheduled cron health monitoring (`✔` passing) |
+
+---
+
+## 🚀 Quick Start (Run Locally)
+
+```bash
+# 1. Run the automated website health check
+chmod +x healthcheck.sh && ./healthcheck.sh
+
+# 2. Build and launch the containerized web application
+docker build -t uchefada-web:v2 ./docker-web
+docker run -d -p 8080:80 uchefada-web:v2
+```
