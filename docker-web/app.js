@@ -77,13 +77,20 @@ function toggleCart(open) {
   document.getElementById("cart-overlay").classList.toggle("open", open);
 }
 
-function completeCheckout() {
+async function completeCheckout() {
   if (cart.length === 0) return alert("Add at least one package to your cart first.");
-  const name = document.getElementById("client-name").value.trim() || "Valued Client";
-  const email = document.getElementById("client-email").value.trim() || "client@example.com";
-  const orderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+  const client_name = document.getElementById("client-name").value.trim() || "Valued Client";
+  const client_email = document.getElementById("client-email").value.trim() || "client@example.com";
   const total = document.getElementById("total").textContent;
-  document.getElementById("receipt-box").innerHTML = `<div class="receipt"><strong style="color:var(--accent)">✓ Demo Order Confirmed (${orderId})</strong><br/>Client: <strong>${name}</strong> (${email})<br/>Total Paid: <strong>${total}</strong><br/>Packages: ${cart.map(i => `${i.title} (x${i.qty})`).join(", ")}</div>`;
+
+  const res = await fetch("/api/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ client_name, client_email, total, items: cart })
+  });
+  const data = await res.json();
+
+  document.getElementById("receipt-box").innerHTML = `<div class="receipt"><strong style="color:var(--accent)">✓ Saved to Backend DB (${data.order_id})</strong><br/>Client: <strong>${client_name}</strong> (${client_email})<br/>Total Paid: <strong>${data.total}</strong><br/>Packages: ${data.items}<br/><small><a href="/api/orders" target="_blank" style="color:var(--primary)">Inspect all saved orders JSON →</a></small></div>`;
   cart = [];
   updateCartUI();
 }
