@@ -1,0 +1,11 @@
+groups:
+  - name: storefront_alerts
+    rules:
+      - alert: StorefrontHealthCheckFailed
+        expr: probe_success{job="storefront-health"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "CRITICAL: Uchefada Storefront /api/health is DOWN"
+          description: "Blackbox probe to {{ $labels.instance }} failed for more than 15 seconds."
