@@ -46,8 +46,11 @@ End-to-end Cloud & DevOps infrastructure, containerization, Kubernetes orchestra
 chmod +x healthcheck.sh && ./healthcheck.sh
 
 # 2. Build and launch the containerized web application
-docker build -t uchefada-web:v2 ./docker-web
-docker run -d -p 8080:80 uchefada-web:v2
+docker build -t uchefada-web:v3 ./docker-web
+docker run -d --name uchefada-storefront -p 8080:80 -v storefront-data:/data uchefada-web:v3
+
+# 4. Launch Prometheus + Blackbox Exporter + Alertmanager email alerting
+docker compose -f monitoring/docker-compose.yml up -d
 
 # 3. Deploy 3 scaled pods to Kubernetes
 kubectl apply -f k8s/deployment.yaml
