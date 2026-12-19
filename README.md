@@ -14,7 +14,7 @@ End-to-end Cloud & DevOps infrastructure, containerization, Kubernetes orchestra
                        ┌───────────────────────────────┴───────────────────────────────┐
                        ▼                                                               ▼
         [Docker & Kubernetes Cluster]                                    [Live Endpoint Health Check]
-     (Nginx Containers + 3 Scaled Pods)                                   (DNS dig + HTTP curl audit)
+     (Full-Stack Python/SQLite Storefront + 3 K8s Pods)                                   (DNS dig + HTTP curl audit)
                        │
                        ▼
            [AWS Cloud Infrastructure]                  [Observability & Event Streaming]
