@@ -1,5 +1,5 @@
 global:
-  smtp_smarthost: 'https://gmail.com'
+  smtp_smarthost: 'smtp.gmail.com:587'
   smtp_from: 'GMAIL_USER_PLACEHOLDER'
   smtp_auth_username: 'GMAIL_USER_PLACEHOLDER'
   smtp_auth_password: 'GMAIL_APP_PASSWORD_PLACEHOLDER'
