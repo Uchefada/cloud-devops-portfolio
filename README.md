@@ -34,8 +34,9 @@ End-to-end Cloud & DevOps infrastructure, containerization, Kubernetes orchestra
 | **5. GitHub Actions** | Continuous Integration (CI/CD) | `.github/workflows/devops-ci.yml` | Automated container builds & scheduled cron health monitoring (`✔` passing) |
 | **6. AWS VPC & EC2** | Cloud Networking & Live Compute | `terraform-ec2/main.tf` | Custom VPC, Public Subnet, Internet Gateway, Security Group, automated EC2 Docker host |
 | **7. Kubernetes** | Container Orchestration & Self-Healing | `k8s/deployment.yaml` | Local `kind` cluster, `kubectl` management, 3-replica pod scaling & auto-healing |
-| **8. Observability** | Real-Time Metrics & Dashboards | `monitoring/prometheus.yml` | Prometheus time-series scraping & Grafana live visualization dashboards |
+| **8. Observability & Alerting** | Real-Time Metrics & Email Incident Response | `monitoring/prometheus.yml`, `monitoring/alert_rules.yml`, `monitoring/docker-compose.yml` | Prometheus 5s scraping, Blackbox `/api/health` probing & Alertmanager SMTP `[FIRING]`/`[RESOLVED]` email alerts |
 | **9. State & Streaming** | Team State Locking & Event Messaging | `terraform-remote-state/backend.tf`, `kafka-event-bus/docker-compose.yml` | AWS S3 remote Terraform backend & Apache Kafka KRaft event broker |
+| **10. Full-Stack Storefront API** | Containerized Web App & Persistent Order DB | `docker-web/server.py`, `docker-web/app.js`, `docker-web/Dockerfile` | Responsive storefront UI, REST API (`/api/checkout`, `/api/orders`, `/api/health`) & persistent SQLite volume |
 
 ---
 
